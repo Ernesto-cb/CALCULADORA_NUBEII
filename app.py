@@ -1,8 +1,9 @@
 def menu():
-    print("Menú de opciones:")
+    print("\n\nMenú de opciones:")
     print("1. Sumar")
     print("2. Restar")
-    print("3. Salir")
+    print("3. Dividir")
+    print("4. Salir")
     op = input("Seleccione una opción: ")
     return op
 
@@ -12,6 +13,9 @@ def suma(a,b):
 def resta(a,b):
     return a - b
 
+def division(a,b):
+    return a / b
+
 if __name__ == "__main__":
 
     print ("Calculadora")
@@ -20,8 +24,8 @@ if __name__ == "__main__":
 
     while True:
         op = menu()
-        if op in ['1', '2', '3']:
-            if op == '3':
+        if op in ['1', '2', '3', '4']:
+            if op == '4':
                 print("Saliendo del programa...")
                 break
             if op == '1':
@@ -32,6 +36,10 @@ if __name__ == "__main__":
                 a = float(input("Primer número: "))
                 b = float(input("Segundo número: "))
                 print(f"La resta de {a} - {b} = {round(resta(a,b),2)}")
+            if op == '3':
+                a = float(input("Dividendo: "))
+                b = float(input("Divisor: "))
+                print(f"La división de {a} / {b} = {round(division(a,b),2)}")
         else:
             print("Opción incorrecta \n")
 
