@@ -1,9 +1,13 @@
+from operator import mul
+
+
 def menu():
     print("\n\nMenú de opciones:")
     print("1. Sumar")
     print("2. Restar")
     print("3. Dividir")
-    print("4. Salir")
+    print("4. Multiplicación")
+    print("5. Salir")
     op = input("Seleccione una opción: ")
     return op
 
@@ -16,16 +20,16 @@ def resta(a,b):
 def division(a,b):
     return a / b
 
+def multiplicacion(a,b):
+    return a * b
+
 if __name__ == "__main__":
 
-    print ("Calculadora")
-
-
-
+    print ("\nCalculadora")
     while True:
         op = menu()
-        if op in ['1', '2', '3', '4']:
-            if op == '4':
+        if op in ['1', '2', '3', '4', '5']:
+            if op == '5':
                 print("Saliendo del programa...")
                 break
             if op == '1':
@@ -40,6 +44,10 @@ if __name__ == "__main__":
                 a = float(input("Dividendo: "))
                 b = float(input("Divisor: "))
                 print(f"La división de {a} / {b} = {round(division(a,b),2)}")
+            if op == '4':
+                a = float(input("Primer número: "))
+                b = float(input("Segundo número: "))
+                print(f"La multiplicación de {a} x {b} = {round(multiplicacion(a,b),2)}")
         else:
             print("Opción incorrecta \n")
 
