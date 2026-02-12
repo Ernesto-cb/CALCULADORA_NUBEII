@@ -14,7 +14,11 @@ def resta(a,b):
     return a - b
 
 def division(a,b):
-    return a / b
+    try:
+        return a / b
+    except ZeroDivisionError:
+        return "Error: No se puede dividir por cero"
+    
 
 if __name__ == "__main__":
 
@@ -39,7 +43,7 @@ if __name__ == "__main__":
             if op == '3':
                 a = float(input("Dividendo: "))
                 b = float(input("Divisor: "))
-                print(f"La división de {a} / {b} = {round(division(a,b),2)}")
+                print(f"La división de {a} / {b} = {division(a,b)}")
         else:
             print("Opción incorrecta \n")
 
